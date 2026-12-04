@@ -13,4 +13,4 @@
 | Monitoring | Confirm schema and temporal availability, compare current tenure and engagement distributions to reference periods, track precision and calibration once labels mature, and audit assumption sensitivity before any action. |
 | Synthetic data | All assignments, outcomes, usage and financial quantities are generated. Model and segmentation results carry no real-world validation or production-readiness claim. |
 
-The local artifact is a Joblib serialization containing the model and preprocessing. Load only artifacts you generated and trust, since loading a Joblib file may execute code. See [feature definitions](modeling_methodology.md), [model analysis](../reports/machine_learning_analysis.md), and [reproduction](../README.md#reproduce-milestone-4).
+The local artifact is a Joblib serialization containing the model and preprocessing. Load only artifacts you generated and trust, since loading a Joblib file may execute code. See [feature definitions](modeling_methodology.md), [model analysis](../reports/machine_learning_analysis.md), and [reproduction](reproduction.md).
