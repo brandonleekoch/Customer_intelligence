@@ -1,0 +1,8 @@
+seed = 2026
+customers = 160
+months = 6
+start = 2024-01-01
+events_per_month = 9
+treatment_lift = 0.15
+missing_rate = 0.03
+duplicate_rate = 0.005
