@@ -2,7 +2,7 @@
 
 Customer Intelligence is an end-to-end data science portfolio project for a fictional subscription SaaS business. The business needs to understand which customers stay, what drives changes in paid revenue, and whether onboarding improvements increase product adoption. This project builds the data foundation for answering those questions with SQL, statistical analysis and machine learning.
 
-Milestone 1 established seeded data generation, canonical DuckDB, validated Parquet and data quality checks. **Milestone 2** adds exploratory analysis, advanced SQL reporting, reproducible figures and a leadership report from the default 24-month synthetic snapshot.
+Milestone 1 established seeded data generation, canonical DuckDB, validated Parquet and data quality checks. **Milestone 2** adds exploratory analysis, advanced SQL reporting, reproducible figures and a leadership report from the default 24-month synthetic snapshot. **Milestone 3** evaluates randomized onboarding with a prespecified activation outcome, fixed-horizon retention, right-censored survival and rollout economics.
 
 - What drives changes in recurring revenue, and how do those movements differ from cash collections?
 - How does retention change as acquisition cohorts age?
@@ -21,6 +21,8 @@ flowchart LR
     Canonical --> Views["Monthly billing and usage views"]
     Canonical --> Analytics["SQL exposure, cohorts, MRR and cutoff observations"]
     Analytics --> Outputs["CSV, Parquet, summary, and figures"]
+    Canonical --> Experiment["Customer-level experiment outcomes"]
+    Experiment --> Inference["Statistical tests, survival and decision scenarios"]
     Analytics --> Notebooks["Jupyter notebooks and executive report"]
 ```
 
@@ -108,6 +110,39 @@ The checked-in notebooks show the default snapshot. Re-execute them from clean k
 uv run --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 --ExecutePreprocessor.record_timing=False notebooks/0*.ipynb
 ```
 
+## Onboarding experiment results
+
+The customer-level intention-to-treat comparison included **50,000** randomized assignments. Thirty-day activation increased from **77.07% to 83.14%** (**+6.07 pp**, 95% CI **+5.38 to +6.77**). Engagement increased by **1.75 events per assigned customer**. The day-90 retention estimate was **+0.24 pp** (95% CI **−0.30 to +0.77**). The synthetic product rollout gate passed, while the modeled return at a $0.20 onboarding cost remained uncertain with a negative point estimate.
+
+![Activation and guardrail treatment effects](reports/figures/experiment_effects.png)
+
+[Prespecified experiment design](docs/experiment_design.md) · [Executive experimentation report](reports/experiment_analysis.md)
+
+1. [Experimental design and power](notebooks/04_experimental_design_and_power.ipynb)
+2. [A/B testing and treatment effects](notebooks/05_ab_testing_and_treatment_effects.ipynb)
+3. [Survival and business impact](notebooks/06_survival_analysis_and_business_impact.ipynb)
+
+## Reproduce Milestone 3
+
+With Python 3.12, install the locked experiment and analytics extras, then run from the repository root.
+
+```bash
+uv sync --locked --extra dev --extra analytics --extra experiment
+uv run --no-sync customer-intelligence run
+uv run --no-sync customer-intelligence-experiment
+uv run --no-sync python -m customer_intelligence.experimentation.simulation --repeats 128
+uv run --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 --ExecutePreprocessor.record_timing=False notebooks/0[456]*.ipynb
+```
+
+The CLI writes customer-level Parquet, statistical tables, decision metadata and ten figures to `reports/generated-experiment/`. SciPy and Statsmodels support inference, adjustment and planning. The survival module computes Kaplan–Meier with pointwise Greenwood intervals and a two-sample log-rank test. The corresponding generation TOML is inferred from the database path. Pass `--config` to locate it separately.
+
+For a small run on the Milestone 2 smoke snapshot:
+
+```bash
+uv run --no-sync customer-intelligence run --config config/small.toml --output data/processed/smoke
+uv run --no-sync customer-intelligence-experiment --database data/processed/smoke/processed/customer_intelligence.duckdb --output reports/generated-experiment-small
+```
+
 ## Methodology and roadmap
 
 - [Data dictionary](docs/data_dictionary.md)
@@ -115,6 +150,6 @@ uv run --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePr
 - [Architecture and repository layout](docs/architecture.md)
 - [Analytical methodology and leakage prevention](docs/analytical_methodology.md)
 
-Milestone 3 can evaluate the randomized onboarding experiment with prespecified metrics, a fixed follow-up window, and uncertainty estimates. Later milestones can cover segmentation, churn prediction and explainability, revenue forecasting, and a Streamlit dashboard.
+Milestone 4 can develop point-in-time churn features and time-based model validation. Later milestones can cover segmentation, model explainability, revenue forecasting, and a Streamlit dashboard.
 
 All records and observed outcomes are synthetic. Rates, relationships and operational performance depend on the simulation assumptions.
