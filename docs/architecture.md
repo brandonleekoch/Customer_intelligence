@@ -22,3 +22,9 @@ The database and canonical Parquet are staged before publication. A validation f
 | `dashboard/` | Reserved for Streamlit |
 
 Git tracks the raw and processed directory markers. Future empty directories are represented by this layout until their first implementation.
+
+## Milestone 2 analytical layer
+
+`customer-intelligence-eda` opens the Milestone 1 DuckDB snapshot read-only and obtains its calendar from the adjacent generation TOML. Packaged SQL builds temporary calendar and reporting relations. A customer-month table joins one pre-aggregated usage, support and billing row per key, preserving exposure in the absence of events. Separate SQL views produce point-in-time observations, acquisition cohorts, revenue, operating metrics and data quality comparisons.
+
+The CLI exports small ordered CSV tables, a point-in-time Parquet dataset, a JSON summary, Markdown evidence and twelve PNG figures under the output directory. The default `reports/generated/` artifacts are ignored by Git. Selected figures and three executed notebooks are tracked for portfolio viewing. Core analytical output is independent of notebook execution. The existing lightweight CI invokes the SQL integration tests without installing the analytics visualization extra.

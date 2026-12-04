@@ -9,3 +9,6 @@ data/processed/*
 !data/processed/.gitkeep
 *.duckdb
 *.duckdb.wal
+
+reports/generated*/
+.ipynb_checkpoints/
