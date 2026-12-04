@@ -2,7 +2,7 @@
 
 Customer Intelligence is an end-to-end data science portfolio project for a fictional subscription SaaS business. The business needs to understand which customers stay, what drives changes in paid revenue, and whether onboarding improvements increase product adoption. This project builds the data foundation for answering those questions with SQL, statistical analysis and machine learning.
 
-Milestone 1 established seeded data generation, canonical DuckDB, validated Parquet and data quality checks. **Milestone 2** adds exploratory analysis, advanced SQL reporting, reproducible figures and a leadership report from the default 24-month synthetic snapshot. **Milestone 3** evaluates randomized onboarding with a prespecified activation outcome, fixed-horizon retention, right-censored survival and rollout economics. **Milestone 4** adds leakage-safe churn prediction, calibrated risk scores, model explanations and unsupervised customer segments.
+Milestone 1 established seeded data generation, canonical DuckDB, validated Parquet and data quality checks. **Milestone 2** adds exploratory analysis, advanced SQL reporting, reproducible figures and a leadership report from the default 24-month synthetic snapshot. **Milestone 3** evaluates randomized onboarding with a prespecified activation outcome, fixed-horizon retention, right-censored survival and rollout economics. **Milestone 4** adds leakage-safe churn prediction, calibrated risk scores, model explanations and unsupervised customer segments. **Milestone 5** adds recurring revenue and cash forecasting, chronological backtests, reconciled financial planning and conditional Monte Carlo analysis.
 
 - What drives changes in recurring revenue, and how do those movements differ from cash collections?
 - How does retention change as acquisition cohorts age?
@@ -22,6 +22,9 @@ flowchart LR
     Canonical --> Analytics["SQL exposure, cohorts, MRR and cutoff observations"]
     Analytics --> Outputs["CSV, Parquet, summary, and figures"]
     Canonical --> Experiment["Customer-level experiment outcomes"]
+    Canonical --> Finance["Monthly financial and plan series"]
+    Finance --> Forecast["Rolling backtests, forecasts and intervals"]
+    Finance --> Scenarios["Reconciled scenarios and Monte Carlo"]
     Canonical --> Features["Point-in-time features and chronological blocks"]
     Features --> Model["Churn ranking, calibration and evaluation"]
     Model --> Risk["Current customer scores and recurring exposure"]
@@ -183,6 +186,42 @@ uv run --no-sync customer-intelligence-ml run --database data/processed/smoke/pr
 
 A dataset without adequate chronological coverage or class variation exits with a diagnostic. The full-scale report and checked-in notebooks use the default snapshot.
 
+## Revenue forecasting and financial planning
+
+Damped Holt won one-month validation MAE for both ending MRR (**$2,476**) and cash collections (**$2,713**). Its final one-month holdout MAE was **$18,817 MRR** and **$13,236 cash**. Undamped Holt had lower errors on the holdout. The locked January 2026 forecasts were **$774,917 ending MRR** and **$769,408 cash**, from December observed values of $806,533 and $802,580.
+
+The financial planning cases produce month-12 ending MRR of **$383,898 downside**, **$528,107 base**, and **$824,061 upside**. With 4,000 conditional simulations per case, the base scenario fell below the hypothetical $625,000 month-12 MRR target in **96.45%** of draws. These scenarios use stated acquisition, churn, mix and payment assumptions.
+
+![Revenue and cash prediction intervals](reports/figures/forecast_prediction_intervals.png)
+
+![Reconciled financial scenarios](reports/figures/forecast_driver_scenarios.png)
+
+[Executive forecasting report](reports/revenue_forecasting_analysis.md) · [Prespecified forecasting methodology](docs/forecasting_methodology.md) · [Aggregate results](reports/forecast_summary.json)
+
+1. [Time-series analysis and forecasting](notebooks/10_time_series_analysis_and_forecasting.ipynb)
+2. [Forecast evaluation and uncertainty](notebooks/11_forecast_evaluation_and_uncertainty.ipynb)
+3. [Financial scenarios and Monte Carlo](notebooks/12_financial_scenarios_and_monte_carlo.ipynb)
+
+## Reproduce Milestone 5
+
+```bash
+uv sync --locked --extra dev --extra analytics
+uv run --no-sync customer-intelligence run
+uv run --no-sync customer-intelligence-forecast
+uv run --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 --ExecutePreprocessor.record_timing=False notebooks/1[012]*.ipynb
+```
+
+The CLI exports historical series, candidate forecasts, failure diagnostics, backtests, intervals, scenario projections, sensitivities, simulation summaries and figures under `reports/generated-forecast/`. Use `--scenarios` to pass a case TOML and `--draws` or `--seed` to control conditional simulation. Optionally pass `--ml-output reports/generated-ml` after running Milestone 4 on the same snapshot for a separately reconciled current-only risk exposure reference.
+
+For the small profile:
+
+```bash
+uv run --no-sync customer-intelligence run --config config/small.toml --output data/processed/smoke
+uv run --no-sync customer-intelligence-forecast --database data/processed/smoke/processed/customer_intelligence.duckdb --output reports/generated-forecast-small --draws 200
+```
+
+The six-month smoke snapshot supplies short-history benchmarks and financial scenarios. Methods and prediction intervals without enough history are disclosed in the exported records.
+
 ## Methodology and roadmap
 
 - [Data dictionary](docs/data_dictionary.md)
@@ -190,6 +229,6 @@ A dataset without adequate chronological coverage or class variation exits with 
 - [Architecture and repository layout](docs/architecture.md)
 - [Analytical methodology and leakage prevention](docs/analytical_methodology.md)
 
-Milestone 5 can extend the recurring revenue work with time-based forecasting, baseline comparisons and uncertainty intervals. A subsequent milestone can present results in an interactive dashboard.
+Milestone 6 can bring customer, experiment, model and finance results into an interactive executive dashboard with clear observed, forecast and scenario views.
 
 All records and observed outcomes are synthetic. Rates, relationships and operational performance depend on the simulation assumptions.

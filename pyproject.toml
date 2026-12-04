@@ -34,6 +34,7 @@ analytics = [
 customer-intelligence = "customer_intelligence.data.pipeline:main"
 customer-intelligence-ml = "customer_intelligence.models.pipeline:main"
 customer-intelligence-eda = "customer_intelligence.analytics.pipeline:main"
+customer-intelligence-forecast = "customer_intelligence.forecasting.pipeline:main"
 customer-intelligence-experiment = "customer_intelligence.experimentation.pipeline:main"
 
 [tool.setuptools.package-data]
@@ -41,6 +42,7 @@ customer-intelligence-experiment = "customer_intelligence.experimentation.pipeli
 "customer_intelligence.analytics" = ["*.sql"]
 "customer_intelligence.experimentation" = ["*.sql"]
 "customer_intelligence.features" = ["*.sql"]
+"customer_intelligence.forecasting" = ["*.sql", "*.toml"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
