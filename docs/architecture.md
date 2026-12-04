@@ -36,3 +36,7 @@ The experiment CLI opens the canonical DuckDB snapshot read-only and uses the ge
 ## Milestone 4 modeling layer
 
 The feature builder reuses the Milestone 2 exposed customer-month table and enriches it with timestamped event, payment and support aggregates. It exports separate labeled and current customer-cutoff Parquet datasets. Modeling fits training-only preprocessing and selects candidate hyperparameters, calibration and outreach policy in chronological blocks. The selected Joblib artifact, metadata and per-customer scores stay in the git-ignored output. Current K-means fits behavior only, with risk and MRR joined afterward. Reports and notebooks use compact CSV/JSON summaries and PNGs.
+
+## Milestone 5 financial forecasting
+
+The forecast CLI opens the canonical snapshot read-only and reuses Milestone 2 monthly and plan views to build complete financial time series. It verifies plan and portfolio ledgers before expanding-window backtesting. Candidate fits use observed prefixes only, with a validation-selected specification and a chronological holdout. Historical driver benchmarks and future scenario simulations share a fixed-price subscriber and cash ledger. Statistical forecasts, exploratory intervals, scenario paths and conditional simulation percentiles are exported separately. An optional matching Milestone 4 scored population supplies a current-only exposure check. Large landmark simulation samples and regenerated reports remain in the ignored output directory.

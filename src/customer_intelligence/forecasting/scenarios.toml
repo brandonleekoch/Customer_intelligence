@@ -1,0 +1,17 @@
+[downside]
+acquisitions = 0
+churn = 0.06
+failure = 0.08
+mix = [0.70, 0.25, 0.05]
+
+[base]
+acquisitions = 250
+churn = 0.048
+failure = 0.05
+mix = [0.60, 0.32, 0.08]
+
+[upside]
+acquisitions = 750
+churn = 0.035
+failure = 0.03
+mix = [0.50, 0.38, 0.12]

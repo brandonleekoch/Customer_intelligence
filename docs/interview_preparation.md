@@ -51,3 +51,21 @@
 | What do K-means, PCA and silhouette contribute? | K-means minimizes within-cluster squared distances after scaling. Silhouette compares within-cluster distance to nearest alternative cluster distance. PCA projects the result for visualization and is not used to assign memberships. |
 | How would you monitor drift? | Check feature coverage, recent tenure and engagement distributions, score distributions, and delayed observable churn prevalence alongside precision and calibration. Investigate changes before reusing a threshold. |
 | Can this model identify preventable churn? | It estimates who cancels under the observed synthetic policy. Effectiveness of outreach requires a separate randomized intervention with relevant costs and outcomes. |
+
+## Revenue forecasting and financial planning
+
+| Interview question | Answer from this project |
+|---|---|
+| Why forecast cash and MRR separately? | MRR is the recurring contract stock at close. Cash is paid attempts during the report month. They differ because customers can pay before canceling and payment failures reduce cash without reducing contractual MRR. |
+| What does stationarity mean here? | Stationary dynamics have time-invariant distributional properties under the model. On this short, changing series, level persistence and a unit-root test do not establish a reliable stationarity conclusion. |
+| How do ACF and PACF differ? | ACF describes correlation with lagged values. PACF removes linear relationships through intermediate lags. The project displays both on levels and first differences as descriptive diagnostics. |
+| How does ARIMA use differencing? | We fit two small orders with one difference and either one AR or one MA term. Several optimizers did not converge, so those specifications lacked comparable validation origins. |
+| How does damping change exponential smoothing? | Holt estimates level and trend. Damped Holt progressively discounts the trend at later horizons, limiting extrapolation from a short run. |
+| Why compare with simple benchmarks? | Last observed, mean, drift and seasonal naive define inexpensive alternatives. Seasonal naive performed poorly over the observed shifting level. Validation selected Damped Holt, while plain Holt had lower one-month holdout MAE. |
+| What is rolling-origin evaluation? | Every origin trains on the completed prefix. Development outcomes end before the final holdout starts. Holdout models refit as new actuals close, with the selected specification fixed. |
+| How do bias, MAE, and RMSE inform decisions? | Bias is mean forecast minus actual and detects directional misses. MAE is typical absolute dollar error, while RMSE emphasizes large misses. The selected models overpredicted on the holdout despite winning validation. |
+| Why report WAPE and MASE? | WAPE divides total absolute error by total absolute actual value. MASE uses the prior-month naive change scale available at each origin. A zero denominator makes the respective metric undefined. |
+| What does a forecast interval cover? | It targets a future report outcome under error assumptions. These intervals use only prior completed out-of-origin errors, with an approximate Student-t multiplier. They differ from a confidence interval on a parameter. |
+| How does the Monte Carlo simulation preserve ledgers? | It draws acquisitions, allocates plans, caps binomial churn at opening subscribers, and draws failures from total payment attempts. Every path reconciles subscribers, contracted MRR and cash. |
+| How do forecasts and planning scenarios differ? | Forecasts estimate the next report from observations at issuance. Scenarios answer conditional questions about hypothetical acquisition, churn, mix and failures. Scenario probabilities are conditional and carry no real-world calibration claim. |
+| What limits model selection here? | There are 24 monthly values and just one final six-month-ahead target. Validation chooses one-month error using comparable origins; wider models and seasonal claims would exceed the information budget. |

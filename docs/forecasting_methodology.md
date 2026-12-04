@@ -1,0 +1,35 @@
+# Revenue forecasting methodology
+
+This plan is committed before evaluating candidate performance. Its purpose is to separate near-term forecasting from decisions that depend on controllable acquisition, churn and collection assumptions.
+
+## Targets and issuance
+
+Issue a forecast after the latest complete UTC reporting month closes. The issuance date is the first day of the next report month. Use only canonical observations through the prior month close. Forecast **ending contracted MRR** and **cash collected during the month** independently. Supporting subscriber counts, acquisitions, cancellations, canceled MRR and failed amounts come from an accounting-consistent plan-level driver projection. See the [Milestone 2 metric definitions](metric_definitions.md) for cancellation and charge boundaries.
+
+Use the configured complete calendar, January 2024 through December 2025 in the default run. Historical forecasts may learn from the acquisition decline already observed at a given origin. They never receive an upcoming acquisition cutoff or generator parameters.
+
+## Chronological evaluation
+
+Reserve the last six report months of the default history as the final holdout. Use a minimum training window of 12 months. Validation origins and outcomes both precede the holdout. Holdout origins begin at the first holdout month, after the validation model choices would be known. Refit each fixed specification at successive origins using the outcomes that have become observable by then. This evaluates an updating forecasting process. Month-ahead, three-month-ahead and six-month-ahead errors refer to single target-month values, not sums across the horizon. With 24 months, default validation and holdout each offer six, four and one origins for these horizons. Intermediate horizons support interval estimation and inspection. Three- and six-month errors have very limited independent information.
+
+The one-month validation MAE selects one specification per target among candidates successful on **every** one-month validation origin. Break exact ties by candidate order (simpler methods first). Freeze the selected specification across horizons and holdout, and refit it on the full history for forward forecasts. Compare candidates at each horizon using origins common to all one-month-qualified specifications. Record failures and unsupported methods separately. A short snapshot uses a minimum three-month training window and reserves the last third (at least one month) for holdout, capped at six months. If no validation origin exists, declare a naive fallback and omit selection claims. Longer-horizon evaluation is omitted when target months are unavailable.
+
+## Candidate set and metrics
+
+Try last observed, historical mean, drift, seasonal naive (repeat the last 12 complete months when available), simple exponential smoothing, Holt linear trend, damped Holt, ARIMA(0,1,1), ARIMA(1,1,0), and historical financial drivers. Trend and ARIMA methods require at least eight months of data and a converged fit. Seasonal ETS and seasonal ARIMA are unsupported with two annual cycles. For historical drivers, freeze trailing three observed months of plan-specific opening-customer churn, acquisition and payment failure rates at issuance and project each step recursively. If the trailing acquisition mix is undefined, use all acquisitions observed to date. Only consider the Milestone 4 risk artifact for the latest matching cutoff as a separate exposure reference. Do not apply it to historical or later horizons.
+
+Report MAE and RMSE in USD, mean bias as forecast minus actual in USD, MAPE over nonzero actuals with its count, and WAPE as summed absolute error divided by summed absolute actuals. MASE uses each origin’s mean absolute one-month naive change from its own training window; origins with a zero scale are excluded from MASE. Every forecast is clipped at zero. Point errors are evaluated after clipping.
+
+## Prediction uncertainty
+
+Use out-of-origin errors (actual minus forecast) from the same fixed model and horizon, using only errors whose target month was fully observed before issuance. Report 80% and 95% **approximate future-observation intervals** when at least four earlier errors exist. Add mean error and a Student-t predictive multiplier times sample SD × sqrt(1 + 1/n) around the point forecast. Expand bounds where necessary to contain the point and truncate the lower bound at zero. Intervals condition on the model and assume approximately stable independent errors. Overlapping origins, selection, sample scarcity and the evolving acquisition regime can invalidate that approximation. Report the coverage denominator and width on the holdout without claiming calibration. Residual, autocorrelation, partial autocorrelation and ADF diagnostics are descriptive at this sample size.
+
+## Financial scenarios and simulation
+
+Run contract and subscriber bridges by fixed-price plan. Churn applies only to opening subscribers, and acquired customers start carrying MRR immediately. One full-price payment attempt occurs for each opening or acquired subscriber before close. No same-month acquisition churn, expansion, contraction, refund, retry or proration. Use integer acquisition and churn counts in deterministic scenarios and expected failed charge counts and amounts. Reconcile count, contractual value and cash bridges.
+
+The default hypothetical scenarios assume 0/250/750 acquisitions per month, 6.0%/4.8%/3.5% monthly opening-customer churn and 8%/5%/3% failure, respectively. Basic/Pro/Team acquisition mix is 70/25/5%, 60/32/8%, and 50/38/12%. These are chosen planning assumptions, including a possible acquisition restart. Produce a common 12-month path and report at months 3, 6 and 12.
+
+Run seeded conditional simulation independently within each scenario. Use gamma-Poisson acquisitions with a 20% path-level variation in positive acquisition intensity, a Dirichlet mix centered on planned shares with concentration 120, and binomial cancellation and failed charge counts. Draw a path-level Gaussian shock of 0.20 on churn log odds and a correlated shock of 0.20 on failure log odds (correlation 0.5). Retention and collections can deteriorate together throughout a path. Report percentiles, cumulative cash and the probability of missing expressly hypothetical MRR thresholds ($750,000, $700,000 and $625,000 at months 3, 6 and 12) with Monte Carlo standard errors and Wilson intervals for simulation sampling error. These ranges are conditional on assumptions and exclude broader parameter and structural uncertainty.
+
+Vary one base assumption at a time. Add/subtract 250 acquisitions, 1 percentage point of churn, 10 percentage points moved from Basic to Pro, or 2 percentage points of payment failure. Estimate the maximum nominal monthly per-opening-customer intervention cost for a hypothetical one-point churn reduction using the 12-month cash gain divided by base opening subscriber-months. This is a conditional breakeven under an assumed effect, with no discounting or cost model. Past onboarding and churn findings do not identify intervention effectiveness.
