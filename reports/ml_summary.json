@@ -1,0 +1,148 @@
+{
+  "selected_model": "Logistic Regression",
+  "calibration": "sigmoid",
+  "policy_floor": 1.0,
+  "current": {
+    "cutoff": "2026-01-01",
+    "customers": 22507,
+    "total_mrr": 806533.0,
+    "mean_risk": 0.04602873403574544,
+    "expected_churns": 1035.9687169425226,
+    "expected_mrr_exposure": 36188.60032458734,
+    "prioritized": 0,
+    "prioritized_exposure": 0.0
+  },
+  "splits": [
+    {
+      "split": "train",
+      "rows": 216242,
+      "customers": 35821,
+      "start": "2024-02-01",
+      "end": "2024-12-01",
+      "latest_label": "2025-01-01",
+      "churns": 11411,
+      "prevalence": 0.0527695822
+    },
+    {
+      "split": "calibration",
+      "rows": 80378,
+      "customers": 29950,
+      "start": "2025-01-01",
+      "end": "2025-03-01",
+      "latest_label": "2025-04-01",
+      "churns": 4181,
+      "prevalence": 0.052016721
+    },
+    {
+      "split": "validation",
+      "rows": 111608,
+      "customers": 32497,
+      "start": "2025-04-01",
+      "end": "2025-07-01",
+      "latest_label": "2025-08-01",
+      "churns": 5592,
+      "prevalence": 0.0501039352
+    },
+    {
+      "split": "test",
+      "rows": 130417,
+      "customers": 28816,
+      "start": "2025-08-01",
+      "end": "2025-12-01",
+      "latest_label": "2026-01-01",
+      "churns": 6309,
+      "prevalence": 0.0483755952
+    }
+  ],
+  "test_models": [
+    {
+      "model": "Prevalence",
+      "roc_auc": 0.5,
+      "average_precision": 0.0483756,
+      "brier": 0.04605474,
+      "log_loss": 0.19390299
+    },
+    {
+      "model": "Business rule",
+      "roc_auc": 0.52637453,
+      "average_precision": 0.05122154,
+      "brier": 0.04603632,
+      "log_loss": 0.1937016
+    },
+    {
+      "model": "Logistic Regression",
+      "roc_auc": 0.54907021,
+      "average_precision": 0.05720212,
+      "brier": 0.04597855,
+      "log_loss": 0.19310143
+    },
+    {
+      "model": "Random Forest",
+      "roc_auc": 0.54809914,
+      "average_precision": 0.05698368,
+      "brier": 0.04599204,
+      "log_loss": 0.1932497
+    },
+    {
+      "model": "XGBoost",
+      "roc_auc": 0.55324206,
+      "average_precision": 0.05708599,
+      "brier": 0.04596457,
+      "log_loss": 0.19292716
+    }
+  ],
+  "segments": [
+    {
+      "segment": 1,
+      "customers": 8670,
+      "mean_risk": 0.040018,
+      "total_mrr": 309740.0,
+      "expected_mrr_exposure": 12089.688733,
+      "prioritized": 0,
+      "event_rate": 14.005916,
+      "active_day_rate": 0.379868,
+      "tenure_days": 487.503806,
+      "failure_rate_history": 0.026396,
+      "ticket_rate": 0.0
+    },
+    {
+      "segment": 2,
+      "customers": 7277,
+      "mean_risk": 0.047922,
+      "total_mrr": 261483.0,
+      "expected_mrr_exposure": 12204.159349,
+      "prioritized": 0,
+      "event_rate": 6.746133,
+      "active_day_rate": 0.198784,
+      "tenure_days": 477.514498,
+      "failure_rate_history": 0.028138,
+      "ticket_rate": 0.041495
+    },
+    {
+      "segment": 3,
+      "customers": 2543,
+      "mean_risk": 0.054825,
+      "total_mrr": 89977.0,
+      "expected_mrr_exposure": 4822.581853,
+      "prioritized": 0,
+      "event_rate": 10.854465,
+      "active_day_rate": 0.30061,
+      "tenure_days": 341.971687,
+      "failure_rate_history": 0.173636,
+      "ticket_rate": 0.075527
+    },
+    {
+      "segment": 4,
+      "customers": 4017,
+      "mean_risk": 0.050004,
+      "total_mrr": 145333.0,
+      "expected_mrr_exposure": 7072.17039,
+      "prioritized": 0,
+      "event_rate": 12.348165,
+      "active_day_rate": 0.337565,
+      "tenure_days": 479.528504,
+      "failure_rate_history": 0.041075,
+      "ticket_rate": 0.37666
+    }
+  ]
+}

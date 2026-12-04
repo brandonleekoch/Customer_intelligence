@@ -2,7 +2,7 @@
 
 Customer Intelligence is an end-to-end data science portfolio project for a fictional subscription SaaS business. The business needs to understand which customers stay, what drives changes in paid revenue, and whether onboarding improvements increase product adoption. This project builds the data foundation for answering those questions with SQL, statistical analysis and machine learning.
 
-Milestone 1 established seeded data generation, canonical DuckDB, validated Parquet and data quality checks. **Milestone 2** adds exploratory analysis, advanced SQL reporting, reproducible figures and a leadership report from the default 24-month synthetic snapshot. **Milestone 3** evaluates randomized onboarding with a prespecified activation outcome, fixed-horizon retention, right-censored survival and rollout economics.
+Milestone 1 established seeded data generation, canonical DuckDB, validated Parquet and data quality checks. **Milestone 2** adds exploratory analysis, advanced SQL reporting, reproducible figures and a leadership report from the default 24-month synthetic snapshot. **Milestone 3** evaluates randomized onboarding with a prespecified activation outcome, fixed-horizon retention, right-censored survival and rollout economics. **Milestone 4** adds leakage-safe churn prediction, calibrated risk scores, model explanations and unsupervised customer segments.
 
 - What drives changes in recurring revenue, and how do those movements differ from cash collections?
 - How does retention change as acquisition cohorts age?
@@ -22,6 +22,10 @@ flowchart LR
     Canonical --> Analytics["SQL exposure, cohorts, MRR and cutoff observations"]
     Analytics --> Outputs["CSV, Parquet, summary, and figures"]
     Canonical --> Experiment["Customer-level experiment outcomes"]
+    Canonical --> Features["Point-in-time features and chronological blocks"]
+    Features --> Model["Churn ranking, calibration and evaluation"]
+    Model --> Risk["Current customer scores and recurring exposure"]
+    Features --> Segments["Behavior-only segmentation"]
     Experiment --> Inference["Statistical tests, survival and decision scenarios"]
     Analytics --> Notebooks["Jupyter notebooks and executive report"]
 ```
@@ -143,6 +147,42 @@ uv run --no-sync customer-intelligence run --config config/small.toml --output d
 uv run --no-sync customer-intelligence-experiment --database data/processed/smoke/processed/customer_intelligence.duckdb --output reports/generated-experiment-small
 ```
 
+## Churn prediction and customer segmentation
+
+The pipeline builds **34 point-in-time predictors** from customer attributes, product activity, behavioral trends, billing, support and observable service exposure. It uses separate training, calibration, validation and test blocks, then scores the current active customer population with unknown future labels. It also fits K-means to current behavior without using churn outcomes or predicted probabilities.
+
+Calibrated **Logistic Regression** won on validation AP. On the final test it achieved **0.549 ROC-AUC** and **0.0572 AP** against **0.0484 prevalence**. Business-rule, Random Forest and XGBoost test AP were **0.0512**, **0.0570**, and **0.0571** respectively. The selected model estimated **$36,189** in next-month MRR exposure across **22,507** active customers. The cost-sensitive validation policy recommended **no outreach** under the modeled assumptions. Four descriptive customer segments highlighted engagement, payment history and support differences.
+
+![Churn precision–recall comparison](reports/figures/ml_precision_recall.png)
+
+![Behavioral profiles and recurring revenue exposure](reports/figures/ml_segment_profiles_and_exposure.png)
+
+[Executive machine learning report](reports/machine_learning_analysis.md) · [Model card](docs/model_card.md) · [Feature and evaluation methodology](docs/modeling_methodology.md) · [Aggregate results](reports/ml_summary.json)
+
+1. [Feature engineering and model design](notebooks/07_feature_engineering_and_model_design.ipynb)
+2. [Churn prediction and model evaluation](notebooks/08_churn_prediction_and_model_evaluation.ipynb)
+3. [Model explainability and customer segmentation](notebooks/09_model_explainability_and_customer_segmentation.ipynb)
+
+## Reproduce Milestone 4
+
+```bash
+uv sync --locked --extra dev --extra analytics --extra ml
+uv run --no-sync customer-intelligence run
+uv run --no-sync customer-intelligence-ml run
+uv run --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 --ExecutePreprocessor.record_timing=False notebooks/0[789]*.ipynb
+```
+
+The CLI supports individual stages `features`, `train`, `score`, `segment`, and `report`. Local Parquet and Joblib artifacts and regenerated charts live in git-ignored `reports/generated-ml/`. Load only trusted, locally generated Joblib artifacts. Model fitting uses Scikit-learn and XGBoost, with SHAP explaining the XGBoost benchmark.
+
+For the small profile:
+
+```bash
+uv run --no-sync customer-intelligence run --config config/small.toml --output data/processed/smoke
+uv run --no-sync customer-intelligence-ml run --database data/processed/smoke/processed/customer_intelligence.duckdb --output reports/generated-ml-small --quick
+```
+
+A dataset without adequate chronological coverage or class variation exits with a diagnostic. The full-scale report and checked-in notebooks use the default snapshot.
+
 ## Methodology and roadmap
 
 - [Data dictionary](docs/data_dictionary.md)
@@ -150,6 +190,6 @@ uv run --no-sync customer-intelligence-experiment --database data/processed/smok
 - [Architecture and repository layout](docs/architecture.md)
 - [Analytical methodology and leakage prevention](docs/analytical_methodology.md)
 
-Milestone 4 can develop point-in-time churn features and time-based model validation. Later milestones can cover segmentation, model explainability, revenue forecasting, and a Streamlit dashboard.
+Milestone 5 can extend the recurring revenue work with time-based forecasting, baseline comparisons and uncertainty intervals. A subsequent milestone can present results in an interactive dashboard.
 
 All records and observed outcomes are synthetic. Rates, relationships and operational performance depend on the simulation assumptions.
