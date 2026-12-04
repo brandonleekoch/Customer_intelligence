@@ -51,4 +51,4 @@ The assignment and outcomes are synthetic. The generator explicitly induces enga
 
 ## Reproduction
 
-Use the [README commands](../README.md#reproduce-milestone-3) to build the snapshot, reproduce experiment figures and tables, run null and positive simulations, and execute all three notebooks.
+Use the [README commands](../docs/reproduction.md) to build the snapshot, reproduce experiment figures and tables, run null and positive simulations, and execute all three notebooks.

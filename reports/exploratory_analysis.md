@@ -43,4 +43,4 @@ Track a monthly contractual MRR bridge alongside paid collections. Use fixed-age
 
 The acquisition cutoff, seasonality, pricing, tenure effects and elements of the churn mechanism are designed into the generator. The observed rates and rankings describe this run. Regional and plan comparisons are unadjusted, two years provide limited evidence of recurring seasonality, and the repeated customer-month observations are dependent. Small groups require particular care. No production decisions, causal effects or future cash projections can be inferred from these synthetic results.
 
-The CLI regenerates the source CSV tables, JSON summary, figures and computed Markdown evidence. See [reproduction instructions](../README.md#reproduce-milestone-2).
+The CLI regenerates the source CSV tables, JSON summary, figures and computed Markdown evidence. See [reproduction instructions](../docs/reproduction.md).
