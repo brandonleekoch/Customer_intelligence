@@ -11,12 +11,22 @@ dependencies = ["duckdb==1.4.4"]
 
 [project.optional-dependencies]
 dev = ["pytest==8.4.2", "ruff==0.14.10"]
+analytics = [
+    "pandas==2.3.3",
+    "numpy==2.4.1",
+    "matplotlib==3.10.8",
+    "seaborn==0.13.2",
+    "jupyterlab==4.5.3",
+    "nbconvert==7.16.6",
+]
 
 [project.scripts]
 customer-intelligence = "customer_intelligence.data.pipeline:main"
+customer-intelligence-eda = "customer_intelligence.analytics.pipeline:main"
 
 [tool.setuptools.package-data]
 "customer_intelligence.data" = ["*.sql", "*.toml"]
+"customer_intelligence.analytics" = ["*.sql"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
