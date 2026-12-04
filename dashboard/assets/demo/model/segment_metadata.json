@@ -1,0 +1,14 @@
+{
+  "features": [
+    "event_rate",
+    "active_day_rate",
+    "tenure_days",
+    "failure_rate_history",
+    "ticket_rate"
+  ],
+  "pca_variance": [
+    0.3887537171566278,
+    0.22012899930123048
+  ],
+  "clusters": 4
+}

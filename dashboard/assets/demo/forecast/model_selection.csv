@@ -1,0 +1,21 @@
+target,model,validation_origins,expected_origins,qualified,validation_mae
+ending_mrr,Last observed,6,6,True,12392.5
+ending_mrr,Historical mean,6,6,True,227479.10160884864
+ending_mrr,Drift,6,6,True,36861.74066835942
+ending_mrr,Seasonal naive,6,6,True,420953.0
+ending_mrr,Simple exponential smoothing,6,6,True,12392.500224811336
+ending_mrr,Holt trend,6,6,True,8739.605943164244
+ending_mrr,Damped Holt,6,6,True,2476.002074818767
+ending_mrr,"ARIMA(0,1,1)",4,6,False,12078.168501338776
+ending_mrr,"ARIMA(1,1,0)",2,6,False,1767.6668728928198
+ending_mrr,Historical drivers,6,6,True,3730.3333333333335
+cash_collections,Last observed,6,6,True,12972.833333333334
+cash_collections,Historical mean,6,6,True,228915.8585555376
+cash_collections,Drift,6,6,True,37120.68230519482
+cash_collections,Seasonal naive,6,6,True,423389.1666666667
+cash_collections,Simple exponential smoothing,6,6,True,12972.83355335643
+cash_collections,Holt trend,6,6,True,8566.74226070205
+cash_collections,Damped Holt,6,6,True,2712.675743962056
+cash_collections,"ARIMA(0,1,1)",4,6,False,5898.732932318555
+cash_collections,"ARIMA(1,1,0)",5,6,False,2304.194921781961
+cash_collections,Historical drivers,6,6,True,3010.386383827601

@@ -10,7 +10,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = ["duckdb==1.4.4"]
 
 [project.optional-dependencies]
-dev = ["pytest==8.4.2", "ruff==0.14.10", "customer-intelligence[experiment,ml]"]
+dev = ["pytest==8.4.2", "ruff==0.14.10", "customer-intelligence[experiment,ml,dashboard]"]
 experiment = ["numpy==2.4.1", "pandas==2.3.3", "scipy==1.17.0", "statsmodels==0.14.6"]
 ml = [
     "numpy==2.4.1",
@@ -20,6 +20,11 @@ ml = [
     "xgboost-cpu==3.1.3; sys_platform == 'linux'",
     "xgboost==3.1.3; sys_platform != 'linux'",
     "shap==0.50.0",
+]
+dashboard = [
+    "streamlit==1.52.2",
+    "plotly==6.5.0",
+    "customer-intelligence[experiment]",
 ]
 analytics = [
     "pandas==2.3.3",
@@ -46,3 +51,6 @@ customer-intelligence-experiment = "customer_intelligence.experimentation.pipeli
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

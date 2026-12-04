@@ -241,6 +241,15 @@ def score(features: Path, output: Path) -> None:
     fitted = joblib.load(output / "selected_model.joblib")
     scores = score_population(fitted, current, metadata["floor"], metadata["capacity"])
     write_parquet(scores, output / "risk_scores.parquet")
+    if fitted.name == "Logistic Regression":
+        from customer_intelligence.models.local_explanations import (
+            logistic_contributions,
+        )
+
+        write_parquet(
+            logistic_contributions(fitted, current, scores),
+            output / "local_contributions.parquet",
+        )
     risk = scores.probability
     summary = {
         "cutoff": str(current.cutoff.max().date()),

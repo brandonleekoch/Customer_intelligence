@@ -69,3 +69,17 @@
 | How does the Monte Carlo simulation preserve ledgers? | It draws acquisitions, allocates plans, caps binomial churn at opening subscribers, and draws failures from total payment attempts. Every path reconciles subscribers, contracted MRR and cash. |
 | How do forecasts and planning scenarios differ? | Forecasts estimate the next report from observations at issuance. Scenarios answer conditional questions about hypothetical acquisition, churn, mix and failures. Scenario probabilities are conditional and carry no real-world calibration claim. |
 | What limits model selection here? | There are 24 monthly values and just one final six-month-ahead target. Validation chooses one-month error using comparable origins; wider models and seasonal claims would exceed the information budget. |
+
+## Interactive analytics application
+
+| Interview question | Answer from this project |
+|---|---|
+| How is the dashboard structured? | A single Streamlit entry point routes to seven views. Shared components own formatting and charts, services own source validation, and milestone modules own statistical and financial calculations. |
+| What goes into SQL versus Python? | DuckDB constructs the calendar and aggregates the six-million-row event history. Python combines small aggregate cells, recomputes weighted rates, and prepares Plotly charts. |
+| How do caches avoid mixing snapshots? | Cache keys include the selected file path, inode, size and modification time. The app checks scope before displaying an experiment, forecast or risk artifact. |
+| How did you make KPIs consistent? | The app reads the same canonical monthly revenue and cohort views as the reports. Customer rates are computed from summed counts, and revenue filters select one disjoint rollup. |
+| What explains a customer score? | Full mode reads a single synthetic ID from a reconciled score artifact. The raw-logit contribution file is exported offline by the selected logistic scorer. The separate XGBoost SHAP panel names the benchmark it explains. |
+| How did you design filters? | Date, plan, region and tenure apply only to relevant observed datasets. Experiment populations, model test windows and forecast issuance stay fixed. Null cohort cells remain blank. |
+| What keeps the app responsive? | It caches database aggregates, loads stage-specific tables only on the relevant page, and limits score lookups and scenario calculation to small results. It never fits a model on navigation. |
+| How do you communicate forecast uncertainty? | Observed history, statistical forecasts with approximate intervals, and assumption-driven scenario views are labeled separately. Monte Carlo uses stored conditional summaries. |
+| How does the product demo handle missing data? | The tracked demo displays actual aggregate outputs without requiring local generation. It explains disabled individual exploration, while full mode provides commands for missing stages. |

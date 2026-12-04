@@ -1,0 +1,51 @@
+{
+  "populations": {
+    "assigned": {
+      "control": 25127,
+      "treatment": 24873,
+      "treatment_share": 0.49746,
+      "p_value": 0.2578653477759814,
+      "flag": false
+    },
+    "day_30": {
+      "control": 25127,
+      "treatment": 24873,
+      "treatment_share": 0.49746,
+      "p_value": 0.2578653477759814,
+      "flag": false
+    },
+    "day_60": {
+      "control": 25127,
+      "treatment": 24873,
+      "treatment_share": 0.49746,
+      "p_value": 0.2578653477759814,
+      "flag": false
+    },
+    "day_90": {
+      "control": 25127,
+      "treatment": 24873,
+      "treatment_share": 0.49746,
+      "p_value": 0.2578653477759814,
+      "flag": false
+    }
+  },
+  "bootstrap_repeats": 1000,
+  "survival": {
+    "arms": {
+      "control": {
+        "assignments": 25127,
+        "cancellations": 13837,
+        "administratively_censored": 11290,
+        "median_days": 423.0
+      },
+      "treatment": {
+        "assignments": 24873,
+        "cancellations": 13656,
+        "administratively_censored": 11217,
+        "median_days": 438.0
+      }
+    },
+    "logrank_p_value": 0.15203737743308063
+  },
+  "decision": "Recommend rollout"
+}

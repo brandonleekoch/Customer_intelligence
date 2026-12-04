@@ -1,0 +1,37 @@
+{
+  "months": 24,
+  "history_start": "2024-01-01",
+  "history_end": "2025-12-01",
+  "issuance": "2026-01-01",
+  "selected_models": {
+    "ending_mrr": "Damped Holt",
+    "cash_collections": "Damped Holt"
+  },
+  "selection_rule": "complete one-month validation MAE, then candidate order",
+  "latest_mrr": 806533.0,
+  "latest_cash": 802580.0,
+  "total_cash": 19664601.0,
+  "latest_subscribers": 22507,
+  "conditional_retention_breakeven": 1.7722026546213903,
+  "simulation_draws_per_case": 4000,
+  "random_seed": 2026,
+  "versions": {
+    "duckdb": "1.4.4",
+    "numpy": "2.4.1",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0",
+    "statsmodels": "0.14.6"
+  },
+  "notes": [
+    "Annual seasonal ETS and SARIMA are unsupported with this short history.",
+    "Use backtest_predictions.csv status and reason for origin-specific candidate availability."
+  ],
+  "ml_exposure_reference": {
+    "issuance": "2026-01-01",
+    "customers": 22507,
+    "current_mrr": 806533.0,
+    "expected_cancellations": 1035.9687169425197,
+    "expected_mrr_exposure": 36188.600324587445,
+    "scope": "current issuance only, excluded from forecast selection and scenario rates"
+  }
+}
