@@ -2,13 +2,21 @@
 
 This is an **AI-assisted personal portfolio project** for a fictional subscription SaaS company. It demonstrates an end-to-end analytical workflow using synthetic inputs and outcomes.
 
-## Business problem and objectives
+## Business problem
 
-A subscription business needs consistent answers across Finance, Product and Customer Success. Finance needs a revenue bridge and cash outlook. Product needs an estimate of an onboarding change. Customer Success needs a realistic view of prediction quality and planning economics. The project links those questions to common customer, billing, engagement and cancellation definitions.
+A subscription business needs consistent answers across Finance, Product and Customer Success. Finance needs a revenue bridge and cash outlook. Product needs an estimate of an onboarding change. Customer Success needs a realistic view of prediction quality and planning economics.
 
-## Data architecture and analytical methodology
+## Project objectives
 
-A seeded generator produces an inspectable raw Parquet layer and seven canonical tables in DuckDB. The ingestion process deduplicates exact product event records and validates keys, event timing, assignment timing and payment values. The SQL layer builds a complete reporting calendar and aggregates fact tables before joining. It separates recurring contract value from collections and reconciles openings, acquisition, churn and closing balances. Cohort retention preserves original cohort size and omits periods beyond follow-up. [Architecture](architecture.md) · [Metric definitions](metric_definitions.md)
+Link those questions to common customer, billing, engagement and cancellation definitions. Use one synthetic dataset to demonstrate how each discipline produces a different class of evidence.
+
+## Data architecture
+
+A seeded generator produces an inspectable raw Parquet layer and seven canonical tables in DuckDB. The ingestion process deduplicates exact product event records and validates keys, event timing, assignment timing and payment values.
+
+## Analytical methodology
+
+The SQL layer builds a complete reporting calendar and aggregates fact tables before joining. It separates recurring contract value from collections and reconciles openings, acquisition, churn and closing balances. Cohort retention preserves original cohort size and omits periods beyond follow-up. [Architecture](architecture.md) · [Metric definitions](metric_definitions.md)
 
 ## Statistical experimentation
 
@@ -26,15 +34,28 @@ Damped Holt won one-month validation for MRR and cash. The January 2026 MRR proj
 
 Seven Streamlit pages expose observed metrics, randomized effects, predictive results, forecasts and planning assumptions. The demo serves computed aggregate artifacts from the checkout. Full mode uses local read-only DuckDB queries and matching artifacts. Calculators reuse analytical functions, so scenario and experiment settings remain separate from completed results. [Dashboard guide](dashboard_guide.md)
 
-## Technical challenges and trade-offs
+## Key findings
 
-- **Fact fan-out and censoring.** Aggregate inputs at the intended grain before joining, and preserve the distinction between unresolved and observed cohorts or labels. This makes the SQL longer and its reconciliation testable.
+The simulated business collected $19.66M in cash and ended December 2025 at $806,533 MRR. Onboarding improved activation within the randomized simulation, while the retention interval left room for little or no improvement. Churn scores slightly improved on the prevalence-only ranking baseline. Statistical forecasts and assumption-driven financial scenarios support different planning decisions. [EDA report](../reports/exploratory_analysis.md) · [Final validation](../reports/final_project_validation.md)
+
+## Technical challenges
+
+- **Fact fan-out and censoring.** Aggregate inputs at the intended grain before joining, and preserve the distinction between unresolved and observed cohorts or labels.
 - **Model and forecast evidence.** Modest churn discrimination and incomplete ARIMA convergence motivated transparent benchmarks and explicit unavailable forecasts. The short history supports stronger one-month evidence than six-month comparisons.
 - **Artifact parsing.** Dashboard validation caught pandas interpreting the literal region code `NA` as a missing value. CSV parsing now preserves that label while treating blank values as missing.
-- **Demo accessibility.** Aggregates keep startup independent of large data and training. Full mode retains individual synthetic exploration and its additional artifact requirements.
 
-## Business recommendations, limitations and future work
+## Design decisions and trade-offs
+
+DuckDB keeps the pipeline local and makes reconciliation directly queryable. Aggregate-before-join SQL is longer but makes the reporting grain explicit. Tracked aggregates make the demo portable with a fixed reference snapshot. Full mode retains individual synthetic exploration and requires matching local artifacts.
+
+## Business recommendations
 
 Use MRR and cash as separate indicators. Monitor later retention before expanding a real onboarding program. Treat weak individual risk scores as a monitoring input, and evaluate outreach in a dedicated randomized study. Use short-term forecasts with clearly labeled financial scenarios for budget discussions.
 
-Synthetic outcomes cannot establish real-world impact. Limited history constrains seasonality and error estimation, and scenario results depend on assumed drivers. Future validation could use an appropriately governed real dataset, longer temporal coverage and intervention evidence. Those are follow-up research questions beyond the completed portfolio.
+## Limitations
+
+Synthetic outcomes cannot establish real-world impact. Limited history constrains seasonality and error estimation, and scenario results depend on assumed drivers.
+
+## Potential future improvements
+
+Future validation could use an appropriately governed real dataset, longer temporal coverage and intervention evidence. Those are follow-up research questions beyond the completed portfolio.
