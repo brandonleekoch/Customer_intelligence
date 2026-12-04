@@ -1,0 +1,2 @@
+model,floor,capacity,rows,churns,prevalence,roc_auc,average_precision,accuracy,balanced_accuracy,precision,recall,f1,specificity,tn,fp,fn,tp,brier,log_loss,calibration_bias,ece
+Logistic Regression,1.0,0.1,130417,6309,0.0483755952061464,0.5490702062024291,0.0572021212492653,0.9516244047938536,0.5,0.0,0.0,0.0,1.0,124108,0,6309,0,0.0459785516116779,0.1931014251217827,0.0011407060562575,0.0011407060562575

@@ -1,0 +1,10 @@
+{
+  "cutoff": "2026-01-01",
+  "customers": 22507,
+  "total_mrr": 806533.0,
+  "mean_risk": 0.04602873403574544,
+  "expected_churns": 1035.9687169425226,
+  "expected_mrr_exposure": 36188.60032458734,
+  "prioritized": 0,
+  "prioritized_exposure": 0.0
+}

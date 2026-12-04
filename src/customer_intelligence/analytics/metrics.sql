@@ -115,14 +115,15 @@ WITH cohort_members AS (
     SELECT cohort_month, coalesce(plan, 'All') AS plan, coalesce(region, 'All') AS region,
            count(*) AS cohort_size
     FROM cohort_members
-    GROUP BY GROUPING SETS ((cohort_month), (cohort_month, plan), (cohort_month, region))
+    GROUP BY GROUPING SETS ((cohort_month), (cohort_month, plan), (cohort_month, region),
+                            (cohort_month, plan, region))
 ), observed AS (
     SELECT cohort_month, month, coalesce(plan, 'All') AS plan, coalesce(region, 'All') AS region,
            count(*) AS at_risk, count(*) FILTER (WHERE closing) AS retained,
            count(*) FILTER (WHERE canceled) AS cancellations
     FROM customer_month
     GROUP BY GROUPING SETS ((cohort_month, month), (cohort_month, month, plan),
-                            (cohort_month, month, region))
+                            (cohort_month, month, region), (cohort_month, month, plan, region))
 )
 SELECT s.*, cal.month, date_diff('month', s.cohort_month, cal.month) AS lifecycle_month,
        coalesce(o.at_risk, 0) AS at_risk, coalesce(o.retained, 0) AS retained,

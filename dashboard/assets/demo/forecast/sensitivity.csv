@@ -1,0 +1,9 @@
+factor,requested_change,applied_change,ending_mrr_change,cumulative_cash_change
+Acquisitions,-250.0,-250.0,-80992.0,-567994.5499999989
+Monthly churn,-0.01,-0.01,64187.0,395481.2000000002
+Basic to Pro mix,-0.1,-0.1,-6862.0,-48430.04999999795
+Payment failure,-0.02,-0.02,0.0,161790.24000000302
+Acquisitions,250.0,250.0,81405.0,569372.0500000017
+Monthly churn,0.01,0.01,-57032.0,-368334.94999999925
+Basic to Pro mix,0.1,0.1,7126.0,49756.25000000186
+Payment failure,0.02,0.02,0.0,-161790.2399999993

@@ -1,0 +1,27 @@
+<style>
+:root {
+  --ci-ink: var(--text-color, #182b41);
+  --ci-surface: var(--background-color, #f5f7fb);
+  --ci-tint: var(--secondary-background-color, #eaf0f7);
+  --ci-line: color-mix(in srgb, var(--ci-ink) 13%, transparent);
+}
+.ci-brand { color: #f4f8ff; display:flex; gap:.65rem; align-items:center; margin:.25rem 0 1rem; }
+.ci-brand-mark { width: 1.9rem; height: 1.9rem; display:grid; place-items:center; border-radius:.45rem; background:#66d7bb; color:#10243b; font-size:.8rem; font-weight:800; }
+.ci-brand-name { font-size: 1.03rem; font-weight:740; letter-spacing:-.02em; }
+.ci-hero { color:#f8fbff; background:#132d47; border-left: .32rem solid #66d7bb; border-radius:.65rem; padding:1.25rem 1.55rem; margin:0 0 1rem; }
+.ci-hero h1 { color:#fff; margin:0; padding:0; font-size:clamp(1.65rem, 3vw, 2.45rem); line-height:1.14; letter-spacing:-.035em; }
+.ci-hero p { color:#dce7f4; margin:.55rem 0 0; font-size:.98rem; max-width:54rem; line-height:1.55; }
+.ci-hero .ci-context { color:#abebd9; margin:.7rem 0 0; font-size:.84rem; font-weight:650; }
+.ci-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.7rem; margin:.15rem 0 1rem; }
+.ci-grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ci-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width: 1080px) { .ci-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 480px) { .ci-grid { grid-template-columns:minmax(0,1fr); } }
+.ci-kpi { border:1px solid var(--ci-line); background:color-mix(in srgb, var(--ci-surface) 80%, var(--ci-tint)); border-radius:.62rem; padding:.75rem .9rem; min-height:5.5rem; margin:0; color:var(--ci-ink); }
+.ci-grid-dark { --ci-ink:#eff5ff; --ci-surface:#17283b; --ci-tint:#20364e; }
+.ci-kpi dt { font-size:.83rem; margin:0; font-weight:650; }
+.ci-kpi dd { font-size:clamp(1.25rem,2.2vw,1.65rem); font-weight:770; line-height:1.25; letter-spacing:-.025em; margin:.27rem 0; font-variant-numeric:tabular-nums; }
+.ci-kpi small { font-size:.74rem; color:color-mix(in srgb,var(--ci-ink) 84%, var(--ci-surface)); }
+.ci-foot { border-top:1px solid var(--ci-line); padding:.7rem 0 0; margin:1.8rem 0 .4rem; font-size:.78rem; color:var(--ci-ink); }
+@media (max-width: 620px) { .ci-hero { padding:1rem; } }
+</style>

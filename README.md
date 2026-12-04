@@ -2,7 +2,7 @@
 
 Customer Intelligence is an end-to-end data science portfolio project for a fictional subscription SaaS business. The business needs to understand which customers stay, what drives changes in paid revenue, and whether onboarding improvements increase product adoption. This project builds the data foundation for answering those questions with SQL, statistical analysis and machine learning.
 
-Milestone 1 established seeded data generation, canonical DuckDB, validated Parquet and data quality checks. **Milestone 2** adds exploratory analysis, advanced SQL reporting, reproducible figures and a leadership report from the default 24-month synthetic snapshot. **Milestone 3** evaluates randomized onboarding with a prespecified activation outcome, fixed-horizon retention, right-censored survival and rollout economics. **Milestone 4** adds leakage-safe churn prediction, calibrated risk scores, model explanations and unsupervised customer segments. **Milestone 5** adds recurring revenue and cash forecasting, chronological backtests, reconciled financial planning and conditional Monte Carlo analysis.
+Milestone 1 established seeded data generation, canonical DuckDB, validated Parquet and data quality checks. **Milestone 2** adds exploratory analysis, advanced SQL reporting, reproducible figures and a leadership report from the default 24-month synthetic snapshot. **Milestone 3** evaluates randomized onboarding with a prespecified activation outcome, fixed-horizon retention, right-censored survival and rollout economics. **Milestone 4** adds leakage-safe churn prediction, calibrated risk scores, model explanations and unsupervised customer segments. **Milestone 5** adds recurring revenue and cash forecasting, chronological backtests, reconciled financial planning and conditional Monte Carlo analysis. **Milestone 6** adds a seven-page interactive Customer Intelligence dashboard with a tracked aggregate demo and full local analysis.
 
 - What drives changes in recurring revenue, and how do those movements differ from cash collections?
 - How does retention change as acquisition cohorts age?
@@ -24,6 +24,9 @@ flowchart LR
     Canonical --> Experiment["Customer-level experiment outcomes"]
     Canonical --> Finance["Monthly financial and plan series"]
     Finance --> Forecast["Rolling backtests, forecasts and intervals"]
+    Analytics --> Dashboard["Interactive Streamlit dashboard"]
+    Forecast --> Dashboard
+    Risk --> Dashboard
     Finance --> Scenarios["Reconciled scenarios and Monte Carlo"]
     Canonical --> Features["Point-in-time features and chronological blocks"]
     Features --> Model["Churn ranking, calibration and evaluation"]
@@ -222,6 +225,47 @@ uv run --no-sync customer-intelligence-forecast --database data/processed/smoke/
 
 The six-month smoke snapshot supplies short-history benchmarks and financial scenarios. Methods and prediction intervals without enough history are disclosed in the exported records.
 
+## Interactive Customer Intelligence dashboard
+
+The local Streamlit app connects business performance, customer behavior, recurring revenue, experiments, churn models and financial scenarios. It uses read-only DuckDB aggregates, generated milestone artifacts and Plotly interactive charts.
+
+![Executive overview with synthetic customer, revenue and risk KPIs](docs/screenshots/executive-overview.png)
+
+| Page | Explore |
+|---|---|
+| Executive overview | Monthly operating KPIs, historical trends, current-cutoff risk exposure and latest forecast |
+| Customer analytics | Date, plan, region and tenure filters, acquisition, engagement, churn and cohort heatmap |
+| Revenue intelligence | Payment performance, plan and region revenue, and a monthly MRR reconciliation |
+| Statistical experimentation | Onboarding effects, subgroup and survival estimates, and prospective power |
+| Machine learning | Model evaluation, calibration, segment profiles, separate SHAP, and full-mode synthetic risk lookup |
+| Forecasting & planning | Issuance-specific intervals, rolling backtests, conditional simulation and a resettable scenario form |
+| Methodology | Architecture, metric definitions, limitations, and notebook and report links |
+
+[Dashboard guide](docs/dashboard_guide.md) · [Dashboard screenshots](docs/screenshots) · [Forecast report](reports/revenue_forecasting_analysis.md) · [Model card](docs/model_card.md)
+
+### Start with the aggregate demo
+
+```bash
+uv sync --locked --extra dashboard
+CI_DASHBOARD_MODE=demo uv run --no-sync streamlit run dashboard/app.py --server.address 127.0.0.1
+```
+
+Open `http://localhost:8501`. The demo uses the tracked aggregate outputs from the reference synthetic run. It supports filters, charts, power and scenario calculations, and aggregate downloads. Individual synthetic scores and local explanations require full mode.
+
+### Reproduce the full local dashboard
+
+```bash
+uv sync --locked --extra dev --extra analytics --extra dashboard
+uv run --no-sync customer-intelligence run
+uv run --no-sync customer-intelligence-eda
+uv run --no-sync customer-intelligence-experiment
+uv run --no-sync customer-intelligence-ml run
+uv run --no-sync customer-intelligence-forecast --ml-output reports/generated-ml
+uv run --no-sync streamlit run dashboard/app.py --server.address 127.0.0.1
+```
+
+Use **Full local** in the sidebar. Analytical jobs run independently of page navigation. Changing the date filter does not change the completed trial, final model evaluation or latest forecast issuance. Synthetic risk scores have modest discrimination, and the forecast reference contains 24 months. Financial calculator results are hypothetical. See the [guide](docs/dashboard_guide.md) for the artifact contract, controls and dark presentation.
+
 ## Methodology and roadmap
 
 - [Data dictionary](docs/data_dictionary.md)
@@ -229,6 +273,6 @@ The six-month smoke snapshot supplies short-history benchmarks and financial sce
 - [Architecture and repository layout](docs/architecture.md)
 - [Analytical methodology and leakage prevention](docs/analytical_methodology.md)
 
-Milestone 6 can bring customer, experiment, model and finance results into an interactive executive dashboard with clear observed, forecast and scenario views.
+Milestone 7 can polish the public portfolio narrative, package a review-ready demonstration, and prepare role-specific interview walkthroughs.
 
 All records and observed outcomes are synthetic. Rates, relationships and operational performance depend on the simulation assumptions.
