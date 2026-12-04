@@ -32,3 +32,7 @@ The CLI exports small ordered CSV tables, a point-in-time Parquet dataset, a JSO
 ## Milestone 3 experimentation layer
 
 The experiment CLI opens the canonical DuckDB snapshot read-only and uses the generation TOML for administrative observation boundaries. Packaged SQL aggregates each post-assignment fact independently to eligible customer-level outcomes. Python calculates balance, effects, power, survival, regression, and illustrative cost sensitivity on these bounded aggregates. The simulation entry point reuses the existing generator and canonical build in temporary directories. Charts and notebooks consume the resulting summary tables.
+
+## Milestone 4 modeling layer
+
+The feature builder reuses the Milestone 2 exposed customer-month table and enriches it with timestamped event, payment and support aggregates. It exports separate labeled and current customer-cutoff Parquet datasets. Modeling fits training-only preprocessing and selects candidate hyperparameters, calibration and outreach policy in chronological blocks. The selected Joblib artifact, metadata and per-customer scores stay in the git-ignored output. Current K-means fits behavior only, with risk and MRR joined afterward. Reports and notebooks use compact CSV/JSON summaries and PNGs.
