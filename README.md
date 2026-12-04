@@ -77,6 +77,10 @@ Python and uv manage the workflows. DuckDB and Parquet handle data and SQL. NumP
 
 The data and business outcomes are synthetic. The experiment measures an assignment effect inside the simulation, and the churn model has modest discrimination. Twenty-four monthly observations limit forecasting and interval validation. Financial scenarios depend on hypothetical drivers and intervention assumptions. The project demonstrates reproducible analytics and local application behavior. Real-world predictive validity and production readiness remain unestablished.
 
+## License
+
+Project code and documentation are available under the [MIT License](LICENSE). Third-party dependencies retain their own licenses.
+
 [Demo walkthrough]: docs/demo_walkthrough.md
 [Full reproduction]: docs/reproduction.md
 [Dashboard guide]: docs/dashboard_guide.md
